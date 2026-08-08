@@ -1,0 +1,95 @@
+{% load static %}
+{% load price_filters %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Super Market{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/products.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+</head>
+<body class="bg-light text-dark">
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}">
+            <img src="{% static 'images/logo/logo.svg' %}" alt="Logo" width="36" height="36" class="me-2">
+            <span class="fw-bold text-dark">SuperMarket</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">{{ 'Home'|translate_ar }}</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'products' %}">{{ 'Products'|translate_ar }}</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'categories' %}">{{ 'Categories'|translate_ar }}</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'offers' %}">{{ 'Offers'|translate_ar }}</a></li>
+            </ul>
+            <div class="d-flex align-items-center gap-2">
+                {% if user.is_authenticated %}
+                    <span class="me-2 text-muted">Hello, {{ user.username }}</span>
+                    <a class="btn btn-outline-secondary btn-sm" href="{% url 'logout' %}">{{ 'Logout'|translate_ar }}</a>
+                {% else %}
+                    <a class="btn btn-outline-dark btn-sm" href="{% url 'login' %}">{{ 'Login'|translate_ar }}</a>
+                    <a class="btn btn-warning btn-sm text-dark" href="{% url 'register' %}">{{ 'Register'|translate_ar }}</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main class="py-4">
+    <div class="container">
+        {% if messages %}
+            <div class="mb-4">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        {% block content %}{% endblock %}
+    </div>
+</main>
+
+<footer class="bg-dark text-light py-5">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-md-4">
+                <h5 class="text-warning">SuperMarket</h5>
+                <p class="small text-muted">A responsive Django store interface for fast browsing and smart offers.</p>
+            </div>
+            <div class="col-md-2">
+                <h6 class="text-uppercase text-white-50">Explore</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="{% url 'home' %}" class="footer-link">Home</a></li>
+                    <li><a href="{% url 'products' %}" class="footer-link">Products</a></li>
+                    <li><a href="{% url 'categories' %}" class="footer-link">Categories</a></li>
+                    <li><a href="{% url 'offers' %}" class="footer-link">Offers</a></li>
+                </ul>
+            </div>
+            <div class="col-md-3">
+                <h6 class="text-uppercase text-white-50">Contact</h6>
+                <p class="small text-muted mb-1">support@supermarket.local</p>
+                <p class="small text-muted mb-0">+1 (234) 567-890</p>
+            </div>
+            <div class="col-md-3">
+                <h6 class="text-uppercase text-white-50">Resources</h6>
+                <p class="small text-muted mb-0">Admin area: <a class="footer-link" href="{% url 'admin:index' %}">Dashboard</a></p>
+            </div>
+        </div>
+        <div class="border-top border-secondary mt-4 pt-3 text-center small text-white-50">&copy; 2026 SuperMarket. All rights reserved.</div>
+    </div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+<script src="{% static 'js/main.js' %}"></script>
+<script src="{% static 'js/search.js' %}"></script>
+</body>
+</html>

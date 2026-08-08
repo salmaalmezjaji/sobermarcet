@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}تسجيل الدخول | Super Market{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 p-4">
+            <h2 class="h4 mb-3">سجل الدخول إلى حسابك</h2>
+            <p class="text-muted mb-4">استخدم اسم المستخدم وكلمة المرور للدخول.</p>
+            <form method="post" novalidate>
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+                {% endif %}
+                {% for field in form.visible_fields %}
+                    <div class="mb-3">
+                        {{ field.label_tag(attrs={'class': 'form-label'}) }}
+                        {{ field }}
+                        {% if field.errors %}
+                            <div class="invalid-feedback d-block">{{ field.errors|striptags }}</div>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-warning text-dark w-100">تسجيل الدخول</button>
+            </form>
+            <p class="small text-muted mt-4 mb-0">ليس لديك حساب؟ <a href="{% url 'register' %}">إنشاء حساب</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

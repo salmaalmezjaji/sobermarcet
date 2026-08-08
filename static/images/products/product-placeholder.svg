@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" role="img" aria-label="Product placeholder">
+  <rect width="400" height="320" rx="24" fill="#f8f1e1" />
+  <rect x="40" y="40" width="320" height="220" rx="20" fill="#f6c135" opacity="0.35" />
+  <path d="M80 270h240" stroke="#1f2937" stroke-width="18" stroke-linecap="round" />
+</svg>

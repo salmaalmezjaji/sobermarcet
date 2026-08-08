@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-label="Category placeholder">
+  <rect width="360" height="240" rx="24" fill="#ffffff" stroke="#f6c135" stroke-width="12" />
+  <circle cx="180" cy="120" r="60" fill="#f6c135" opacity="0.6" />
+  <path d="M180 90v60M150 120h60" stroke="#1f2937" stroke-width="12" stroke-linecap="round" />
+</svg>

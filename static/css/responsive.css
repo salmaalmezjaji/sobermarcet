@@ -1,0 +1,16 @@
+@media (max-width: 991px) {
+  .hero-section {
+    border-radius: 1.4rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .navbar-brand span {
+    font-size: 1rem;
+  }
+
+  .product-card img,
+  .category-card img {
+    height: auto;
+  }
+}

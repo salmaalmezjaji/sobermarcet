@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load price_filters %}
+
+{% block title %}التصنيفات | Super Market{% endblock %}
+
+{% block content %}
+<div class="mb-4">
+    <h2 class="h4">التصنيفات</h2>
+    <p class="text-muted">استعرض جميع التصنيفات المتاحة واذهب مباشرة إلى المنتجات المناسبة.</p>
+</div>
+
+{% if categories %}
+    <div class="row g-3">
+        {% for category in categories %}
+            <div class="col-md-4">
+                <article class="card category-card h-100 shadow-sm border-0">
+                    <div class="card-body">
+                        <img src="{% if category.image %}{{ category.image.url }}{% else %}{% static 'images/categories/category-placeholder.svg' %}{% endif %}" alt="{{ category.name }}" class="img-fluid rounded-4 mb-3">
+                        <h5 class="card-title">{{ category.name }}</h5>
+                        <p class="text-muted small mb-3">{{ category.description|default:'هذا التصنيف لا يحتوي على وصف بعد.' }}</p>
+                        <p class="small text-muted mb-3">{{ category.product_count }} منتج</p>
+                        <a href="{% url 'category_detail' category.slug %}" class="btn btn-outline-dark btn-sm">عرض التصنيف</a>
+                    </div>
+                </article>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-warning">لم يتم إنشاء أي تصنيفات بعد. أضف تصنيفات من لوحة الإدارة للبدء.</div>
+{% endif %}
+{% endblock %}
