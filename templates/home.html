@@ -25,7 +25,7 @@
         <p class="text-muted">نُحدث التصنيفات والمنتجات والعروض باستمرار لتجربة أسرع.</p>
     </div>
     <div class="col-md-4 text-md-end">
-        <span class="badge bg-dark text-warning fs-6">Total products: {{ total_products }}</span>
+    <span class="badge bg-dark text-warning fs-6">{{ 'total products'|translate_ar }}: {{ total_products }}</span>
     </div>
 </div>
 
@@ -59,7 +59,7 @@
 
 <section class="mb-5">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h3 class="h5">منتجات مميزة</h3>
+    <h3 class="h5">{{ 'featured products'|translate_ar }}</h3>
         <a href="{% url 'products' %}" class="text-decoration-none">عرض جميع المنتجات</a>
     </div>
     {% if featured_products %}
@@ -77,21 +77,21 @@
                                     <span class="text-muted text-decoration-line-through">{{ product.price|currency }}</span>
                                 {% endif %}
                             </div>
-                            <a class="btn btn-outline-dark btn-sm" href="{% url 'product_detail' product.slug %}">عرض التفاصيل</a>
+                        <a class="btn btn-outline-dark btn-sm" href="{% url 'product_detail' product.slug %}">{{ 'view details'|translate_ar }}</a>
                         </div>
                     </div>
                 </div>
             {% endfor %}
         </div>
     {% else %}
-        <div class="alert alert-secondary">No featured products right now. Add featured items in the admin to highlight them here.</div>
+    <div class="alert alert-secondary">{{ 'no featured products right now. add featured items in the admin to highlight them here.'|translate_ar }}</div>
     {% endif %}
 </section>
 
 <section class="row gy-4">
     <div class="col-lg-6">
         <div class="p-4 bg-white rounded-4 shadow-sm">
-            <h3 class="h5 mb-3">Latest Arrivals</h3>
+            <h3 class="h5 mb-3">{{ 'latest arrivals'|translate_ar }}</h3>
             {% if latest_products %}
                 <div class="row g-3">
                     {% for product in latest_products %}
@@ -108,7 +108,7 @@
                     {% endfor %}
                 </div>
             {% else %}
-                <p class="text-muted mb-0">There are no recent products yet.</p>
+                <p class="text-muted mb-0">{{ 'there are no recent products yet.'|translate_ar }}</p>
             {% endif %}
         </div>
     </div>

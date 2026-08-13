@@ -15,7 +15,7 @@
         <div class="card p-4 shadow-sm border-0">
             <span class="badge bg-dark text-warning mb-3">{{ product.category.name }}</span>
             <h1 class="h3 mb-3">{{ product.name }}</h1>
-            <p class="text-muted mb-4">{{ product.description|default:'No description was provided for this product yet.' }}</p>
+            <p class="text-muted mb-4">{{ product.description|default:'لا يوجد وصف لهذا المنتج بعد.' }}</p>
             <div class="d-flex align-items-center gap-3 mb-3">
                 <span class="fs-3 fw-bold">{{ product.discounted_price|currency }}</span>
                 {% if product.discount > 0 %}

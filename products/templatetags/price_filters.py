@@ -26,6 +26,17 @@ TRANSLATIONS = {
     'logout': 'تسجيل الخروج',
     'discount': 'الخصم',
     'added': 'أضيف في',
+    # additional common UI translations
+    'total products': 'إجمالي المنتجات',
+    'no featured products right now. add featured items in the admin to highlight them here.': 'لا توجد منتجات مميزة حاليًا. أضف عناصر مميزة من لوحة الإدارة لتسليط الضوء عليها هنا.',
+    'there are no recent products yet.': 'لا توجد منتجات حديثة حتى الآن.',
+    'latest arrivals': 'أحدث الإضافات',
+    'featured products': 'منتجات مميزة',
+    'explore': 'استكشاف',
+    'contact': 'اتصال',
+    'resources': 'مصادر',
+    'dashboard': 'لوحة التحكم',
+    'hello': 'مرحبا',
 }
 
 

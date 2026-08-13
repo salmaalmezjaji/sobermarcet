@@ -72,7 +72,7 @@
                                     {% endif %}
                                 </div>
                                 <p class="small text-muted mb-3">{{ 'Quantity'|translate_ar }}: {{ product.quantity }} | {{ 'Status'|translate_ar }}: {{ product.status|translate_ar }}</p>
-                                <a href="{% url 'product_detail' product.slug %}" class="btn btn-outline-dark mt-auto">View details</a>
+                                <a href="{% url 'product_detail' product.slug %}" class="btn btn-outline-dark mt-auto">{{ 'view details'|translate_ar }}</a>
                             </div>
                         </article>
                     </div>

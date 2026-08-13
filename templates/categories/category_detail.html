@@ -30,7 +30,7 @@
                                 <span class="text-muted text-decoration-line-through small">{{ product.price|currency }}</span>
                             {% endif %}
                         </div>
-                        <a href="{% url 'product_detail' product.slug %}" class="btn btn-outline-dark mt-auto">View details</a>
+                        <a href="{% url 'product_detail' product.slug %}" class="btn btn-outline-dark mt-auto">{{ 'view details'|translate_ar }}</a>
                     </div>
                 </article>
             </div>
