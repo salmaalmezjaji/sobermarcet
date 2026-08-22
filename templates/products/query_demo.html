@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Query Demo | Super Market{% endblock %}
+
+{% block content %}
+<h2 class="mb-3">تجربة QuerySet Methods</h2>
+<p>إجمالي المنتجات: {{ total_products }}</p>
+<p>هل توجد عروض؟ {% if has_offers %}نعم{% else %}لا{% endif %}</p>
+
+<h3>المنتجات ذات السعر >= 100</h3>
+<ul>
+{% for p in high_price %}
+    <li>{{ p.name }} - {{ p.price }}</li>
+{% empty %}
+    <li>لا توجد</li>
+{% endfor %}
+</ul>
+
+<h3>غير المتوفرة</h3>
+<ul>
+{% for p in not_available %}
+    <li>{{ p.name }} - الحالة: {{ p.status }}</li>
+{% empty %}
+    <li>لا توجد</li>
+{% endfor %}
+</ul>
+
+<h3>أعلى التصنيفات (مع العد)</h3>
+<ul>
+{% for item in with_counts %}
+    <li>{{ item.category__name }} - {{ item.total }}</li>
+{% empty %}
+    <li>لا توجد</li>
+{% endfor %}
+</ul>
+
+<h3>أسماء (values_list)</h3>
+<ul>
+{% for name in names %}
+    <li>{{ name }}</li>
+{% endfor %}
+</ul>
+
+{% endblock %}
